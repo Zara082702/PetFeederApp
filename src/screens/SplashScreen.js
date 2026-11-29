@@ -8,13 +8,13 @@ export default function SplashScreen({ ready, onDone }) {
   const insets = useSafeAreaInsets();
   const [p, setP] = useState(0);
 
-  // fake loading bar: 0 -> 100% in about 2 seconds
+  
   useEffect(() => {
     const t = setInterval(() => setP((v) => Math.min(100, v + 2)), 40);
     return () => clearInterval(t);
   }, []);
 
-  // leave once the bar is full AND the saved data has loaded
+  
   useEffect(() => {
     if (p >= 100 && ready) {
       const t = setTimeout(onDone, 250);

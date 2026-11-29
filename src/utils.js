@@ -3,7 +3,7 @@ import { CURRENCY, colors } from './theme';
 const DAY = 86400000;
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// ---------- dates (stored as 'YYYY-MM-DD' text) ----------
+
 export function toStr(d) {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
@@ -19,7 +19,7 @@ export function todayStr() {
   return toStr(new Date());
 }
 
-// returns a Date, or null if the text is not a real date
+
 export function parseDate(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
   const [y, m, d] = s.split('-').map(Number);
@@ -48,15 +48,14 @@ export function formatShort(s) {
   return `${MONTHS[d.getMonth()]} ${d.getDate()}`;
 }
 
-// ---------- money ----------
+
 export function money(n) {
   const v = Number(n) || 0;
   const [i, d] = v.toFixed(2).split('.');
   return CURRENCY + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + d;
 }
 
-// ---------- stock estimate ----------
-// How long a pack lasts = pack size (kg) x 1000 / daily use (g)
+
 export function stockInfo(item) {
   const bought = parseDate(item.boughtOn);
   const weight = parseFloat(item.weightKg);
@@ -93,13 +92,12 @@ export function badgeFor(info) {
   return { text: 'In stock', color: colors.ok };
 }
 
-// accepts "1,850" or "1850.50"
+
 export function num(s) {
   return Number(String(s).replace(/,/g, '').trim());
 }
 
-// ---------- allergies ----------
-// Looks for each allergy word inside the food's name, brand, ingredients and notes.
+
 export function allergenMatches(item, allergies) {
   const hay = `${item.name || ''} ${item.brand || ''} ${item.ingredients || ''} ${item.notes || ''}`.toLowerCase();
   return (allergies || []).filter((a) => {
@@ -108,7 +106,7 @@ export function allergenMatches(item, allergies) {
   });
 }
 
-// ---------- food of the day ----------
+
 export function lastDays(n) {
   const out = [];
   for (let i = 0; i < n; i++) out.push(toStr(addDays(startOfToday(), -i)));

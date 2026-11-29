@@ -12,7 +12,7 @@ export function Logo({ size = 28 }) {
   );
 }
 
-// Round floating button (white or black)
+
 export function RoundButton({ icon, onPress, dark, size = 46, dot, iconSize }) {
   return (
     <Pressable
@@ -71,7 +71,7 @@ export function Field({ label, style, ...props }) {
   );
 }
 
-// Square icon tile that stands in for a product photo (the app works offline, so no images needed)
+
 export function ItemTile({ item, size = 56 }) {
   const cat = categoryOf(item.category);
   return (
@@ -90,7 +90,7 @@ export function ItemTile({ item, size = 56 }) {
   );
 }
 
-// Works on phone AND web (Alert.alert does not work on web, so we use our own popup)
+
 export function ConfirmModal({ visible, title, message, confirmText = 'Delete', onConfirm, onCancel }) {
   return (
     <Modal transparent visible={visible} animationType="fade" onRequestClose={onCancel}>

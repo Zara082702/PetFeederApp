@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-export const CURRENCY = '₱'; // change to '$' or anything you like
+export const CURRENCY = '₱'; 
 
 export const colors = {
   bg: '#F1F1F4',
@@ -15,7 +15,7 @@ export const colors = {
   ok: '#2FA865',
 };
 
-// Soft floating shadows (web uses boxShadow, phones use shadow*/elevation)
+
 export const shadow = Platform.select({
   web: { boxShadow: '0px 6px 18px rgba(0,0,0,0.10)' },
   default: {
